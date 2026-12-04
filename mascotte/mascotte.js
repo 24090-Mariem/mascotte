@@ -911,9 +911,6 @@
                 '<button type="button" class="m-lien" data-action="replacer">Remettre dans le coin</button>' +
                 '<button type="button" class="m-lien" data-action="reafficher" hidden></button>' +
               '</div>' +
-              '<p class="m-petit m-clavier"><kbd>Échap</kbd> fermer · <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> réduire / rappeler · ' +
-                '<kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd> dormir / réveiller</p>' +
-              '<p class="m-petit">Tes réglages sont mémorisés dans ce navigateur.</p>' +
             '</div>' +
           '</details>' +
         '</div>' +
