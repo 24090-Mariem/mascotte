@@ -107,7 +107,53 @@
   };
 
   /* ---------- 3. Boutons de la page ---------- */
-  document.getElementById('appelerMascotte').addEventListener('click', () => Mascotte.rappeler());
+  function guiderEtape(numero) {
+    const etapes = [
+      {
+        cible: document.getElementById('prenom'),
+        texte: 'Étape 1 sur 3 : crée ton compte. Remplis ton prénom, ton nom, ton e-mail, ton matricule et ta filière, puis valide ton inscription.',
+        suivant: 'Continuer vers les équipes'
+      },
+      {
+        cible: document.getElementById('quiSuisJe'),
+        texte: 'Étape 2 sur 3 : choisis ton nom dans la liste, puis rejoins une équipe. Si aucune équipe ne convient, tu peux en créer une.',
+        suivant: 'Continuer vers les projets'
+      },
+      {
+        cible: document.getElementById('titreAttribution'),
+        texte: 'Étape 3 sur 3 : choisis un projet pour ton équipe dans le tableau Attribution des sujets. Les sujets déjà pris ne sont plus disponibles.',
+        suivant: 'Terminer le guide'
+      }
+    ];
+
+    if (numero >= etapes.length) {
+      App.allerA(document.getElementById('titreAttribution'));
+      App.dire('Tu es arrivé à la fin du parcours. Ton inscription, ton équipe et ton projet sont les étapes principales. Bonne continuation !',
+        { force: true, type: 'accueil', importance: 1, expression: 'content' });
+      return;
+    }
+
+    const etape = etapes[numero];
+    App.allerA(etape.cible);
+    App.dire(etape.texte, {
+      force: true,
+      type: 'aide',
+      importance: 1,
+      expression: 'content',
+      actions: [{
+        texte: etape.suivant,
+        faire: function () { guiderEtape(numero + 1); }
+      }]
+    });
+  }
+
+  document.getElementById('appelerMascotte').addEventListener('click', function () {
+    const reglages = Mascotte.reglages();
+    if (reglages.reduite || reglages.endormie || reglages.silenceJusqua > Date.now()) {
+      Mascotte.rappeler();
+    }
+    guiderEtape(0);
+  });
   document.getElementById('ouvrirReglages').addEventListener('click', () => Mascotte.ouvrirReglages());
   const rapide = document.getElementById('rapide');
   rapide.addEventListener('click', () => {
