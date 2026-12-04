@@ -1,0 +1,97 @@
+/* =========================================================
+ * RÉGLAGES COMPACTS — à coller À LA FIN de mascotte/mascotte.css
+ * - « Plus d'options » replie les réglages secondaires
+ * - sur téléphone : le panneau devient une feuille en bas de l'écran,
+ *   plus courte, avec l'en-tête (et la croix) toujours visible
+ * ========================================================= */
+
+/* Menu repliable « Plus d'options » (tous les écrans) */
+#mascotte .m-plus {
+  border-top: 1px solid var(--m-trait);
+  padding-top: 6px;
+}
+#mascotte .m-plus > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-texte-doux);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+#mascotte .m-plus > summary::-webkit-details-marker { display: none; }
+#mascotte .m-plus > summary::before {
+  content: "›";
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .15s;
+}
+#mascotte .m-plus[open] > summary::before { transform: rotate(90deg); }
+#mascotte .m-plus > summary:focus-visible { outline: 3px solid var(--m-accent); outline-offset: 2px; }
+#mascotte .m-plus-contenu { display: grid; gap: 8px; padding: 4px 0 2px; }
+#mascotte .m-plus .m-section-plus { border-top: 0; padding-top: 0; }
+
+/* Écran tactile : les raccourcis clavier ne servent à rien */
+@media (pointer: coarse) {
+  #mascotte .m-clavier { display: none; }
+}
+
+/* ---------- Téléphone : feuille en bas de l'écran ---------- */
+@media (max-width: 600px) {
+  #mascotte .m-bulle.m-mode-reglages {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    max-width: none;
+    max-height: min(70vh, 480px);
+    padding: 0 14px calc(10px + env(safe-area-inset-bottom));
+    border-radius: 18px;
+    overscroll-behavior: contain;   /* le défilement ne passe pas à la page */
+    z-index: 3;                     /* au-dessus du personnage, qui ne cache plus les boutons */
+  }
+  #mascotte .m-mode-reglages .m-menu { gap: 10px; }
+
+  /* En-tête collé en haut : la croix reste toujours accessible */
+  #mascotte .m-mode-reglages .m-menu-entete {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 12px 0 8px;
+    background: inherit;
+  }
+
+  /* Textes d'aide longs : retirés de l'écran, toujours lus par les lecteurs d'écran */
+  #mascotte .m-masque-mobile {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Curseur et sections plus serrés */
+  #mascotte .m-section { gap: 6px; }
+  #mascotte .m-curseur { height: 32px; }
+  #mascotte .m-graduations { margin-top: -6px; }
+
+  /* Cartes de pause : icône et texte sur une ligne (44 px de haut, assez pour le doigt) */
+  #mascotte .m-bulle .m-trio .m-carte {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    line-height: 1.15;
+  }
+  #mascotte .m-carte-icone { font-size: 16px; }
+}
