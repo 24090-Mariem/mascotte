@@ -370,11 +370,11 @@
    * Piper est utilisé en priorité ; la voix française du navigateur sert de secours.
    */
   const VOIX_PIPER = {
-    fr: 'fr_FR-siwis-medium'
+    fr: 'fr_FR-upmc-medium'
   };
   // Réglages neutres : ne pas accélérer ni moduler artificiellement la voix.
   const EFFET_VOIX = {
-    fr: { vitesse: 1.0, robot: 0, frequenceRobot: 45 }
+    fr: { vitesse: 1.0, robot:0, frequenceRobot: 35, }
   };
   const CODE_NAVIGATEUR = { fr: 'fr-FR' };
 
