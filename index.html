@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet intégrateur — avec Rafig, la mascotte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Ordre important : le thème d'abord, puis les composants, puis la mise en page -->
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="mascotte/mascotte.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body data-page="accueil"
+      data-aide-page="Ici, tu t'inscris au projet intégrateur, tu rejoins une équipe de 3 et vous choisissez un sujet.">
+
+<header class="top">
+  <a class="logo" href="#accueil"><span class="logo-dot"></span>Projet intégrateur</a>
+  <nav class="nav" aria-label="Menu principal">
+    <a href="#inscription">Inscription</a>
+    <a href="#equipes">Équipes</a>
+    <a href="#projet">Projet</a>
+    <button class="btn ghost" type="button" id="appelerMascotte">Aide de Rafig</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ ACCUEIL + GUIDE DE TEST (partagé) ============ -->
+<section class="hero band" id="accueil" data-section="Accueil"
+         data-aide="Commence par t'inscrire : c'est la première étape.">
+  <div class="wrap">
+    <div>
+      <h1>Inscris-toi, forme ton équipe de 3 et lance ton projet.</h1>
+      <p class="lead">Rafig, notre ampoule à casque, s'allume quand tu as besoin d'aide, te propose des raccourcis et sait se taire dès que tu le lui demandes.</p>
+      <div class="row">
+        <a class="btn" href="#inscription">Je m'inscris</a>
+        <a class="btn ghost" href="#equipes">Voir les équipes</a>
+      </div>
+      <p class="stats"><b id="nbEtu">0</b> étudiants inscrits · <b id="nbEq">0</b> équipes · 3 membres max par équipe</p>
+    </div>
+
+    <aside class="card guide" aria-labelledby="titreGuide">
+      <div class="guide-tete">
+        <img src="mascotte/images/coucou.png" alt="">
+        <h2 id="titreGuide">Tester Rafig en 1 minute</h2>
+      </div>
+      <ol>
+        <li><div><b>Fais une tâche</b>
+          <span class="note">Inscris-toi : Rafig te félicite et t'emmène directement au choix de ton équipe.</span></div></li>
+        <li><div><b>Provoque une erreur</b>
+          <span class="note">Tape <kbd>nom@gmial.com</kbd> dans l'e-mail : il propose la correction en un clic. Ou valide le formulaire vide.</span></div></li>
+        <li><div><b>Reste inactif 30 secondes</b>
+          <span class="note">Il te dit ce qu'il reste à faire dans la section affichée, avec un raccourci.</span>
+          <div class="row"><button class="btn mini ghost" type="button" id="rapide" aria-pressed="false">Tester avec 5 s au lieu de 30 s</button></div></div></li>
+        <li><div><b>Règle-le, recharge, rappelle-le</b>
+          <span class="note">Curseur Discrète ↔ Bavarde, Réduire, Silence, Dormir, mode Clippy. Recharge la page : tout est mémorisé.</span>
+          <div class="row">
+            <button class="btn mini" type="button" id="ouvrirReglages">Ouvrir ses réglages</button>
+            <button class="btn mini ghost" type="button" id="rejouer">Tout remettre à zéro</button>
+          </div></div></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ INSCRIPTION — Personne 1 ============ -->
+<section class="band" id="inscription" data-section="Inscription"
+         data-intro="Ici, tu t'inscris. Les champs avec * sont obligatoires ; je vérifie ton e-mail au passage."
+         data-aide="Remplis les champs avec *, puis « Valider mon inscription ».">
+  <div class="wrap split">
+    <div>
+      <h2>Inscription des étudiants</h2>
+      <p class="note">Les champs avec * sont obligatoires.</p>
+      <form id="formInscription" class="form card" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="prenom">Prénom *</label>
+            <input id="prenom" name="prenom" autocomplete="given-name" data-aide="Écris ton prénom comme sur ta carte étudiante.">
+            <span class="err" id="err-prenom"></span></div>
+          <div class="field"><label for="nom">Nom *</label>
+            <input id="nom" name="nom" autocomplete="family-name" data-aide="Ton nom de famille, comme sur ta carte étudiante.">
+            <span class="err" id="err-nom"></span></div>
+        </div>
+        <div class="field"><label for="email">E-mail *</label>
+          <input id="email" name="email" dir="ltr" inputmode="email" autocomplete="email" spellcheck="false" placeholder="prenom.nom@ecole.edu"
+                 data-aide="Utilise ton e-mail de l'école, par exemple prenom.nom@ecole.edu.">
+          <span class="err" id="err-email"></span></div>
+        <div class="grid2">
+          <div class="field"><label for="matricule">Matricule *</label>
+            <input id="matricule" name="matricule" inputmode="numeric" placeholder="ex. 22015"
+                   data-aide="Ton matricule est le numéro de 4 à 10 chiffres écrit sur ta carte étudiante.">
+            <span class="err" id="err-matricule"></span></div>
+          <div class="field"><label for="filiere">Filière *</label>
+            <select id="filiere" name="filiere" data-aide="Choisis la filière dans laquelle tu es inscrit cette année.">
+              <option value="">— Choisir —</option>
+              <option value="Informatique">Informatique</option><option value="Génie logiciel">Génie logiciel</option><option value="Réseaux">Réseaux</option><option value="Multimédia">Multimédia</option>
+            </select><span class="err" id="err-filiere"></span></div>
+        </div>
+        <button class="btn" type="submit">Valider mon inscription</button>
+      </form>
+    </div>
+    <div>
+      <h3>Étudiants inscrits (<span id="nbInscrits">0</span>)</h3>
+      <div id="listeInscrits"></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉQUIPES — Personne 2 ============ -->
+<section class="band alt" id="equipes" data-section="Équipes"
+         data-intro="Ici, tu rejoins une équipe de 3 : choisis ton nom, puis « Rejoindre »."
+         data-aide="Choisis ton nom dans « Qui es-tu ? », puis clique sur « Rejoindre ».">
+  <div class="wrap">
+    <h2>Choix des équipes</h2>
+    <p class="lead">Chaque équipe compte au maximum 3 étudiants. Choisis ton nom, puis clique sur « Rejoindre ».</p>
+    <div class="picker">
+      <div class="field"><label for="quiSuisJe">Qui es-tu ?</label>
+        <select id="quiSuisJe" data-aide="Choisis ton nom dans la liste. Tu n'y es pas ? Inscris-toi d'abord."></select>
+        <span class="note" id="noteChoix">Choisis ton nom pour activer « Rejoindre ».</span></div>
+      <form id="formEquipe" class="inline-form" novalidate>
+        <div class="field"><label for="nomEquipe">Nouvelle équipe</label>
+          <input id="nomEquipe" name="nomEquipe" maxlength="30" placeholder="Nom de l'équipe"
+                 data-aide="Donne un nom court à ta nouvelle équipe, puis « Créer »."></div>
+        <button class="btn ghost" type="submit">Créer</button>
+      </form>
+    </div>
+    <div class="teams" id="grilleEquipes"></div>
+  </div>
+</section>
+
+<!-- ============ PROJET INTÉGRATEUR — Personne 3 ============ -->
+<section class="band" id="projet" data-section="Projet"
+         data-intro="Ici, chaque équipe choisit un sujet différent. Les sujets déjà pris ne sont plus proposés."
+         data-aide="Choisis un sujet pour ton équipe dans le tableau « Attribution des sujets ».">
+  <div class="wrap">
+    <h2>Projet intégrateur</h2>
+    <p class="lead">Chaque équipe de 3 choisit un sujet différent et réalise une application complète : analyse, maquette, développement, tests et soutenance.</p>
+    <div class="split mt">
+      <div>
+        <h3>Calendrier</h3>
+        <ol class="steps">
+          <li><time>Semaine 1</time><div><b>Formation des équipes</b><span class="note">Inscription et choix de l'équipe de 3.</span></div></li>
+          <li><time>Semaine 2</time><div><b>Sujet et cahier des charges</b><span class="note">Chaque équipe choisit un sujet et répartit les rôles.</span></div></li>
+          <li><time>Sem. 3–4</time><div><b>Maquettes et charte graphique</b><span class="note">On valide le design commun avant de coder.</span></div></li>
+          <li><time>Sem. 5–8</time><div><b>Développement</b><span class="note">Une branche par membre, revue de code croisée.</span></div></li>
+          <li><time>Semaine 9</time><div><b>Tests et intégration</b><span class="note">On fusionne, on teste sur mobile et ordinateur.</span></div></li>
+          <li><time>Semaine 10</time><div><b>Soutenance</b><span class="note">Démo de 10 minutes et questions.</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Sujets proposés</h3>
+        <div class="sujets">
+          <article class="card sujet" data-sujet="p1"><h4>Gestion de bibliothèque</h4><p>Emprunts, retours et catalogue des livres.</p><span class="badge" data-pris></span></article>
+          <article class="card sujet" data-sujet="p2"><h4>Réservation de salles</h4><p>Calendrier des salles et des laboratoires.</p><span class="badge" data-pris></span></article>
+          <article class="card sujet" data-sujet="p3"><h4>Suivi des absences</h4><p>Appel en ligne et statistiques par classe.</p><span class="badge" data-pris></span></article>
+          <article class="card sujet" data-sujet="p4"><h4>Boutique du club étudiant</h4><p>Catalogue, panier et commandes.</p><span class="badge" data-pris></span></article>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="mt" id="titreAttribution">Attribution des sujets</h3>
+    <table class="table stack" aria-labelledby="titreAttribution">
+      <thead><tr><th>Équipe</th><th>Membres</th><th>Sujet</th></tr></thead>
+      <tbody id="tabSujets"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+
+<!-- 1. La mascotte (dossier mascotte/), dans CET ordre -->
+<script src="js/langues.js"></script>
+<script src="mascotte/mascotte.js" data-nom="Rafig"></script>
+<script src="mascotte/detecteurs.js"></script>
+<!-- 2. Le site : données partagées, puis un fichier par personne -->
+<script src="js/store.js"></script>
+<script src="js/inscription.js"></script>
+<script src="js/equipes.js"></script>
+<script src="js/projet.js"></script>
+<!-- 3. Le lien entre le site et la mascotte (contexte, aides utiles, raccourcis) -->
+<script src="js/contexte.js"></script>
+</body>
+</html>

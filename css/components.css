@@ -1,0 +1,51 @@
+/* COMPOSANTS PARTAGÉS — boutons, champs, cartes, badges, tableaux.
+   Avant de créer un nouveau style, regarde s'il existe déjà ici.
+   Un nouveau composant = on le rajoute ICI, pas dans sa propre page. */
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;
+  border-radius:999px;border:2px solid var(--ink);background:var(--blue);color:#fff;
+  font:700 16px var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+:is(.btn,.linkbtn,.icon-btn,input,select,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Champs de formulaire */
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:var(--fs-small)}
+.field input,.field select,.sel{width:100%;min-height:44px;padding:10px 12px;font:16px var(--font-body);color:var(--ink);
+  background:var(--bg);border:2px solid var(--line);border-radius:var(--r-small)}
+.field input:focus,.field select:focus,.sel:focus{border-color:var(--blue)}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--accent)}
+.err{color:var(--accent);font-size:var(--fs-small);font-weight:700;min-height:1.2em}
+
+/* Cartes, badges, notes */
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:var(--sp-3);box-shadow:5px 5px 0 var(--ink)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:#3ccf91;color:#10301f;border-color:#10301f}
+.badge.warn{background:light-dark(#ffe3d2,#4a2a1a);color:light-dark(#7a3410,#ffd2b8);border-color:currentColor}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);flex:none;vertical-align:-3px}
+.note{font-size:var(--fs-small);color:var(--muted)}
+.lead{font-size:19px;max-width:36em}
+.empty{padding:var(--sp-3);text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
+
+/* Tableaux */
+.table{width:100%;border-collapse:collapse;font-size:16px}
+.table th,.table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table th{font-size:var(--fs-small);color:var(--muted);font-weight:700}
+@media(max-width:600px){
+  .table{font-size:15px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:13px}
+  .stack td:empty{display:none}
+}

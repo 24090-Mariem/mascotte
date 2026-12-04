@@ -1,0 +1,57 @@
+/* =====================================================================
+   THEME PARTAGÉ — c'est ce fichier qui garantit le MÊME design.
+   Règle d'équipe : on ne le modifie qu'après accord des 3 membres.
+   Dans les autres fichiers, on n'écrit JAMAIS une couleur, une police
+   ou une taille "en dur" : on utilise toujours var(--...).
+
+   VOICE: joyeux, scolaire, clair
+   IDEA: une ampoule qui s'allume quand on a besoin d'aide (Rafiq)
+   PICTURE: le guide de test « Rafiq en 1 minute » + la mascotte flottante
+   COLOUR and TYPE: turquoise, bleu-vert du casque, encre ; Baloo 2 + Nunito
+   LAYOUT: bandes pleine largeur, formulaire en une colonne calme
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+
+  /* Couleurs de la marque : prises sur la mascotte (filament + casque) */
+  --turq:#3fc1b5;
+  --blue:#0b7895;
+  --accent:#e0434f;
+
+  /* Couleurs d'interface (clair / sombre) */
+  --bg:light-dark(#ffffff,#12131a);
+  --surface:light-dark(#f5f5f8,#1c1e28);
+  --ink:light-dark(#1b1b1f,#f2f2f5);
+  --muted:light-dark(#5b5d6b,#a7a9b8);
+  --line:light-dark(#e1e2e9,#2f3242);
+  --hero:light-dark(#c9eeea,#0d3440);
+  --hero-ink:light-dark(#1b1b1f,#ffffff);
+
+  /* Typographie : 4 tailles seulement */
+  --font-title:"Baloo 2",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,sans-serif;
+  --fs-1:clamp(34px,5vw,52px);
+  --fs-2:clamp(26px,3vw,36px);
+  --fs-3:20px;
+  --fs-small:14px;
+
+  /* Espacements, arrondis, ombres */
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:40px;
+  --r:16px; --r-small:10px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-title);line-height:1.05;margin:0 0 var(--sp-2);text-wrap:balance}
+h1{font-size:var(--fs-1)}
+h2{font-size:var(--fs-2)}
+h3{font-size:var(--fs-3)}
+p{margin:0 0 var(--sp-2)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
