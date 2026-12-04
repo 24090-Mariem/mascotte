@@ -321,13 +321,16 @@
   const LIBELLE_NIVEAU = { 1: 'Discrète', 2: 'Normale', 3: 'Bavarde' };
 
   function ouvrirMenu() {
+    // Des conseils sont masqués : « Plus d'options » s'ouvre pour montrer le bouton qui les réaffiche
+    if (r.masques.length && el.plus) el.plus.open = true;
     el.menu.hidden = false;
     el.bulle.classList.add('m-mode-reglages');
     el.boutonMenu.setAttribute('aria-expanded', 'true');
     clearTimeout(minuteurBulle);
     majMenu();
     afficherBulle();
-    el.menuTitre.focus();
+    el.bulle.scrollTop = 0;
+    el.menuTitre.focus({ preventScroll: true });
   }
 
   function fermerMenu(rendreFocus) {
@@ -874,7 +877,7 @@
                 'aria-labelledby="m-titre-clippy" aria-describedby="m-aide-clippy" data-action="clippy">' +
                 '<span class="m-interrupteur-rond"></span></button>' +
             '</div>' +
-            '<p class="m-aide" id="m-aide-clippy">Volontairement insistant, pour comparer avec le réglage sobre.</p>' +
+            '<p class="m-aide m-masque-mobile" id="m-aide-clippy">Volontairement insistant, pour comparer avec le réglage sobre.</p>' +
           '</div>' +
 
           '<div class="m-section">' +
@@ -901,13 +904,18 @@
               '<button type="button" class="m-lien" data-action="reprendre">Reprendre</button></p>' +
           '</div>' +
 
-          '<div class="m-section m-section-plus">' +
-            '<button type="button" class="m-lien" data-action="replacer">Remettre dans le coin</button>' +
-            '<button type="button" class="m-lien" data-action="reafficher" hidden></button>' +
-          '</div>' +
-          '<p class="m-petit"><kbd>Échap</kbd> fermer · <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> réduire / rappeler · ' +
-            '<kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd> dormir / réveiller</p>' +
-          '<p class="m-petit">Tes réglages sont mémorisés dans ce navigateur.</p>' +
+          '<details class="m-plus">' +
+            '<summary>Plus d\u2019options</summary>' +
+            '<div class="m-plus-contenu">' +
+              '<div class="m-section m-section-plus">' +
+                '<button type="button" class="m-lien" data-action="replacer">Remettre dans le coin</button>' +
+                '<button type="button" class="m-lien" data-action="reafficher" hidden></button>' +
+              '</div>' +
+              '<p class="m-petit m-clavier"><kbd>Échap</kbd> fermer · <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>M</kbd> réduire / rappeler · ' +
+                '<kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd> dormir / réveiller</p>' +
+              '<p class="m-petit">Tes réglages sont mémorisés dans ce navigateur.</p>' +
+            '</div>' +
+          '</details>' +
         '</div>' +
       '</div>' +
       '<button type="button" class="m-avatar" aria-controls="m-bulle" aria-expanded="false">' +
@@ -983,6 +991,7 @@
     el.etatPause = el.root.querySelector('.m-etat-pause');
     el.textePause = el.root.querySelector('.m-texte-pause');
     el.boutonReafficher = el.root.querySelector('[data-action="reafficher"]');
+    el.plus = el.root.querySelector('.m-plus');
     el.curseur = el.root.querySelector('.m-curseur');
     el.boutonClippy = el.root.querySelector('[data-action="clippy"]');
     el.actionsPerso = el.root.querySelector('.m-actions-perso');
